@@ -1,20 +1,11 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
 
-# Run and deploy your AI Studio app
+# IFS Pictures (Iterated Function System) application
 
-This contains everything you need to run your app locally.
+This app is created using Next.js framework
 
-View your app in AI Studio: https://ai.studio/apps/218b80b1-9095-4c8c-8952-067445cd03d2
+## Features
 
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+1. Show presetprepared pictures (up to 20 pics);
+2. Create pictures using IFS and drawing tools. Each picture is formed by 20000 random dots. Animate transforming from current picture to new picture (in home page);
+3. Show a gallery of up to 10 pictures while creating a new pictures;
+4. Quick drawing and showing pictures (in gallery page).

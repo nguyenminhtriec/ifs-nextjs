@@ -397,7 +397,7 @@ function Gallery() {
                     let updated = [
                         ...prev
                     ];
-                    if (updated.length >= 10) {
+                    if (updated.length === 10) {
                         // Remove the oldest picture (the item at the end of the history array)
                         updated.pop();
                     }
@@ -497,7 +497,7 @@ function Gallery() {
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$4$2e$6_$40$types$2b$node$40$22$2e$20$2e$5_react$2d$dom$40$19$2e$3$2e$1_react$40$19$2e$3$2e$1_$5f$react$40$19$2e$3$2e$1$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                onClick: ()=>handleGenerateNewPicture(),
+                                onClick: handleGenerateNewPicture,
                                 className: "px-4 py-2 text-xs font-medium text-white bg-cyan-600 hover:bg-cyan-500 rounded-lg shadow-sm transition-colors cursor-pointer flex items-center gap-1.5",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$4$2e$6_$40$types$2b$node$40$22$2e$20$2e$5_react$2d$dom$40$19$2e$3$2e$1_react$40$19$2e$3$2e$1_$5f$react$40$19$2e$3$2e$1$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$546$2e$0_react$40$19$2e$3$2e$1$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Sparkles$3e$__["Sparkles"], {
@@ -555,7 +555,7 @@ function Gallery() {
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$4$2e$6_$40$types$2b$node$40$22$2e$20$2e$5_react$2d$dom$40$19$2e$3$2e$1_react$40$19$2e$3$2e$1_$5f$react$40$19$2e$3$2e$1$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                children: "Generate First Picture (10,000 Points)"
+                                children: "Generate First Picture"
                             }, void 0, false, {
                                 fileName: "[project]/src/app/gallery/page.tsx",
                                 lineNumber: 108,
@@ -746,18 +746,28 @@ function Gallery() {
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$4$2e$6_$40$types$2b$node$40$22$2e$20$2e$5_react$2d$dom$40$19$2e$3$2e$1_react$40$19$2e$3$2e$1_$5f$react$40$19$2e$3$2e$1$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "flex items-center gap-1",
-                                                children: pic.transformations.map((t, tidx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$4$2e$6_$40$types$2b$node$40$22$2e$20$2e$5_react$2d$dom$40$19$2e$3$2e$1_react$40$19$2e$3$2e$1_$5f$react$40$19$2e$3$2e$1$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "w-3 h-3 rounded-full border border-black/40",
-                                                        style: {
-                                                            backgroundColor: t.color
-                                                        },
-                                                        title: `Transform T${tidx + 1} (p=${(t.p * 100).toFixed(1)}%)`
-                                                    }, `swatch-${pic.id}-${tidx}`, false, {
+                                                children: [
+                                                    pic.transformations.map((t, tidx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$4$2e$6_$40$types$2b$node$40$22$2e$20$2e$5_react$2d$dom$40$19$2e$3$2e$1_react$40$19$2e$3$2e$1_$5f$react$40$19$2e$3$2e$1$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "w-3 h-3 rounded-full border border-black/40",
+                                                            style: {
+                                                                backgroundColor: t.color
+                                                            },
+                                                            title: `Transform T${tidx + 1} (p=${(t.p * 100).toFixed(1)}%)`
+                                                        }, `swatch-${pic.id}-${tidx}`, false, {
+                                                            fileName: "[project]/src/app/gallery/page.tsx",
+                                                            lineNumber: 203,
+                                                            columnNumber: 27
+                                                        }, this)),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$4$2e$6_$40$types$2b$node$40$22$2e$20$2e$5_react$2d$dom$40$19$2e$3$2e$1_react$40$19$2e$3$2e$1_$5f$react$40$19$2e$3$2e$1$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        className: "ml-auto text-[10px] text-cyan-400",
+                                                        children: pic.paletteName
+                                                    }, void 0, false, {
                                                         fileName: "[project]/src/app/gallery/page.tsx",
-                                                        lineNumber: 203,
-                                                        columnNumber: 27
-                                                    }, this))
-                                            }, void 0, false, {
+                                                        lineNumber: 212,
+                                                        columnNumber: 25
+                                                    }, this)
+                                                ]
+                                            }, void 0, true, {
                                                 fileName: "[project]/src/app/gallery/page.tsx",
                                                 lineNumber: 201,
                                                 columnNumber: 23
@@ -828,9 +838,9 @@ if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelper
 const IFS_TOTAL_POINTS = 20000;
 const COLOR_SCHEMES = {
     blue_range: [
-        "#60a5fa",
-        "#3b82f6",
-        "#2563eb"
+        "#1e40af",
+        "#2563eb",
+        "#3b82f6"
     ],
     pink_rank: [
         "#e6a6d4",
@@ -859,14 +869,15 @@ const COLOR_SCHEMES = {
         "#facc26"
     ],
     cosmic_fire: [
-        "#fa401a",
+        "#ca801a",
         "#faa626",
         "#f2e640",
         "#bf1a4d",
         "#590d66"
     ],
     deep_ocean: [
-        "#1a73f2",
+        // "#1a73f2",
+        "#1ab3c6",
         "#0dbfe6",
         "#4de6d9",
         "#2640a6",
@@ -1249,41 +1260,6 @@ const PRESET_IFS_CONFIGS = [
         ]
     },
     {
-        name: 'Strong Leaf',
-        category: 'Strong Leaf',
-        description: 'Hexagonal crystallographic contraction mappings yielding delicate dendrite branches.',
-        preferredPalette: 'deep_ocean',
-        transforms: [
-            {
-                a: 0.612,
-                b: 0.055,
-                c: -0.184,
-                d: -0.606,
-                e: 0.510,
-                f: -0.100,
-                p: 0.60
-            },
-            {
-                a: 0.191,
-                b: 0.355,
-                c: -0.543,
-                d: 0.607,
-                e: 0.059,
-                f: 0.173,
-                p: 0.30
-            },
-            {
-                a: 0.013,
-                b: 0.108,
-                c: 0.335,
-                d: 0.306,
-                e: 0.362,
-                f: 0.076,
-                p: 0.10
-            }
-        ]
-    },
-    {
         name: 'Happy Leaf',
         category: 'Happy Leaf',
         description: 'Hexagonal crystallographic contraction mappings yielding delicate dendrite branches.',
@@ -1497,7 +1473,7 @@ const PRESET_IFS_CONFIGS = [
         name: 'Curly Wave',
         category: 'Curly Wave',
         description: 'Hexagonal crystallographic contraction mappings yielding delicate dendrite branches.',
-        preferredPalette: 'deep_ocean',
+        preferredPalette: 'blue_range',
         transforms: [
             {
                 a: 0.250,
@@ -1672,31 +1648,13 @@ function generateRandomIFSConfig() {
         'Strand'
     ];
     const randomName = `${adjectiveNames[Math.floor(Math.random() * adjectiveNames.length)]} ${nounNames[Math.floor(Math.random() * nounNames.length)]}`;
-    // let totalProb = 0;
-    // const probs: number[] = [];
     for(let i = 0; i < numTransforms; i++){
-        // Contractive scale factor (guarantees convergence to compact attractor)
-        // const scaleX = 0.25 + Math.random() * 0.45;
-        // const scaleY = 0.25 + Math.random() * 0.45;
-        // const angleX = (Math.random() - 0.5) * Math.PI * 1.8;
-        // const angleY = (Math.random() - 0.5) * Math.PI * 1.8;
-        // const a = scaleX * Math.cos(angleX);
-        // const b = -scaleY * Math.sin(angleY);
-        // const c = scaleX * Math.sin(angleX);
-        // const d = scaleY * Math.cos(angleY);
-        // const e = (Math.random() - 0.5) * 1.8;
-        // const f = (Math.random() - 0.5) * 1.8;
-        // Weight by determinant with baseline
-        // const det = Math.abs(a * d - b * c);
-        // const weight = Math.max(0.1, det);
-        // probs.push(weight);
-        // totalProb += weight;* 0.8 - 0.4; // [-0.4, 0.4]
         const a = Math.random() * 1.6 - .8;
         const b = Math.random() * 1.6 - .8;
         const c = Math.random() * 1.2 - .6;
         const d = Math.random() * 1.2 - .6;
-        const e = Math.random() * .7;
-        const f = Math.random() * .7;
+        const e = Math.random() * .9;
+        const f = Math.random() * .9;
         transforms.push({
             a,
             b,
@@ -1712,7 +1670,7 @@ function generateRandomIFSConfig() {
         .6,
         .2,
         .2
-    ] // generateProbArray(numTransforms);
+    ] //generateProbArray(numTransforms);
     ;
     for(let i = 0; i < transforms.length; i++){
         transforms[i].p = probs[i];
@@ -1776,7 +1734,7 @@ function generateProbArray(numTransforms) {
 function generateScatterPoints(config) {
     // 1. Point Generation Phase (10,000 points)const isDeterministic = typeof seed === 'number';
     const rng = Math.random();
-    const cfg = config || (rng > 0.9 //0.45
+    const cfg = config || (rng > 0.1 //0.45
      ? generateRandomIFSConfig() : PRESET_IFS_CONFIGS[Math.floor(rng * PRESET_IFS_CONFIGS.length)]);
     const paletteColors = COLOR_SCHEMES[cfg.preferredPalette] || COLOR_SCHEMES.cyber_neon;
     // Complete transformations with assigned colors

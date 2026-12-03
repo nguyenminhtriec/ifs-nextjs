@@ -6,6 +6,7 @@
  */
 
 import React from 'react';
+import { useEffect, useState } from 'react';
 import {
   ScatterPoint,
   IFSPicture,
@@ -14,7 +15,7 @@ import {
   BlendMode,
   SelectionStats,
 } from '../types';
-import { getCuratedPresets } from '../utils/ifsGenerators';
+import { getCuratedPresets, IFS_TOTAL_POINTS } from '../utils/ifsGenerators';
 import {
   Sparkles,
   Shuffle,
@@ -26,6 +27,7 @@ import {
   Images,
   ExternalLink,
 } from 'lucide-react';
+import { get } from 'http';
 
 interface Props {
   activePicture?: IFSPicture;
@@ -69,7 +71,12 @@ export const ControlPanel: React.FC<Props> = ({
   onJitterChange,
   selectionStats,
 }) => {
-  const curatedTemplates = getCuratedPresets();
+  const [curatedTemplates, setCuratedTemplates] = useState(getCuratedPresets());
+  useEffect(() => {
+    const shuffs = shuffled(curatedTemplates);
+    setCuratedTemplates(shuffs);
+  }, []);
+  
 
   return (
     <div className="w-full flex flex-col gap-4 text-slate-200">
@@ -83,7 +90,7 @@ export const ControlPanel: React.FC<Props> = ({
             </span>
           </div>
           <span className="text-[10px] font-mono text-cyan-300">
-            10,000 Points
+            {IFS_TOTAL_POINTS} Points
           </span>
         </div>
 
@@ -172,7 +179,7 @@ export const ControlPanel: React.FC<Props> = ({
             <span className="text-[10px] text-slate-400">{activePicture.category}</span>
           </div>
           <span className="text-[10px] font-mono text-cyan-400 bg-cyan-950/40 border border-cyan-800/50 px-2 py-0.5 rounded">
-            10,000 Pts
+            {IFS_TOTAL_POINTS} Pts
           </span>
         </div> 
 
@@ -370,14 +377,14 @@ export const ControlPanel: React.FC<Props> = ({
 };
 
 export function shuffled<T> (arr: T[]): T[] {
-    const shuffled = [];
-    for (let i=0; i<arr.length; i++) {
-        let j = Math.floor(Math.random() * arr.length);
-        let temp = arr[i];
-        shuffled[i] = arr[j];
-        shuffled[j] = temp;
+    const shuffs = [...arr];
+    for (let i=shuffs.length-1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i+1));
+        let temp = shuffs[i];
+        shuffs[i] = shuffs[j];
+        shuffs[j] = temp;
     }
-    return shuffled;
+    return shuffs;
   }
 
 

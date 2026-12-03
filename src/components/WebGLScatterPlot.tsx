@@ -33,6 +33,8 @@ import {
   Info,
   Layers,
 } from 'lucide-react';
+import { IFS_TOTAL_POINTS } from '../utils/ifsGenerators';
+import { picture } from 'motion/react-client';
 
 interface Props {
   currentPoints: ScatterPoint[];
@@ -201,8 +203,8 @@ export const WebGLScatterPlot: React.FC<Props> = ({
     };
 
     // Pre-populate index buffer (constant 0 to 9999)
-    const indices = new Float32Array(10000);
-    for (let i = 0; i < 10000; i++) indices[i] = i;
+    const indices = new Float32Array(IFS_TOTAL_POINTS);
+    for (let i = 0; i < IFS_TOTAL_POINTS; i++) indices[i] = i;
     gl.bindBuffer(gl.ARRAY_BUFFER, buffersRef.current.index);
     gl.bufferData(gl.ARRAY_BUFFER, indices, gl.STATIC_DRAW);
 
@@ -909,7 +911,7 @@ export const WebGLScatterPlot: React.FC<Props> = ({
           <Crosshair className="w-4 h-4" />
         </button>
 
-        <div className="w-[1px] h-4 bg-slate-800 my-auto mx-0.5" />
+        <div className="w-px h-4 bg-slate-800 my-auto mx-0.5" />
 
         <button
           onClick={handleZoomIn}
@@ -941,7 +943,7 @@ export const WebGLScatterPlot: React.FC<Props> = ({
         <div className="px-3 py-1.5 bg-[#0b101d]/90 backdrop-blur-md border border-slate-800 rounded-lg shadow-lg flex items-center gap-2.5 text-xs">
           <span className="font-semibold text-slate-200">{activePresetLabel}</span>
           <span className="text-slate-600">·</span>
-          <span className="font-mono tabular-nums text-cyan-400 font-medium">10,000 Points</span>
+          <span className="font-mono tabular-nums text-cyan-400 font-medium">{IFS_TOTAL_POINTS} Points</span>
           <span className="text-slate-600">·</span>
           <span className="font-mono tabular-nums text-slate-400">{zoomTransform.k.toFixed(1)}x Zoom</span>
           <span className="text-slate-600">·</span>

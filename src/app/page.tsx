@@ -15,7 +15,7 @@ import {
   SelectionStats,
   ScatterPoint,
 } from '@/src/types';
-import { createIFSPicture} from '@/src/utils/ifsGenerators';
+import { createIFSPicture, IFS_TOTAL_POINTS} from '@/src/utils/ifsGenerators';
 import { WebGLScatterPlot } from '@/src/components/WebGLScatterPlot';
 import { ControlPanel } from '@/src/components/ControlPanel';
 import { GalleryPage } from '@/src/components/GalleryPage';
@@ -167,7 +167,7 @@ export default function HomePage() {
           </span>
           <span className="text-slate-700 hidden sm:inline">|</span>
           <span className="text-xs text-slate-400 font-mono hidden sm:inline whitespace-nowrap">
-            10,000-Point Iterated Function System
+            {IFS_TOTAL_POINTS}-Point Iterated Function System
           </span>
         </div>
 
@@ -205,13 +205,13 @@ export default function HomePage() {
         <div className="flex items-center gap-3 shrink-0">
           <button
             onClick={() => handleGenerateNewPicture()}
-            title="Generate a new 10,000-point IFS picture and plot immediately"
+            title={`Generate a new ${IFS_TOTAL_POINTS}-point IFS picture and plot immediately`}
             className="px-3.5 py-1.5 text-xs font-medium text-white bg-cyan-600 hover:bg-cyan-500 rounded-lg shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1.5"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>New Picture</span>
           </button>
-          <Link href='./gallery' className='border p-1 border-gray-500 rounded-xl text-xs'>Go ahead</Link>
+          <Link href='./gallery' className='border p-1.5 bg-cyan-600 hover:bg-cyan-500 border-gray-500 rounded-xl text-xs'>Quick Drawing</Link>
         </div>
       </header>
 
@@ -284,7 +284,8 @@ export default function HomePage() {
                 </span>
                 <span className="text-slate-600">·</span>
                 <span className="text-cyan-400 tabular-nums">
-                  10,000 Data Points
+                  {/* {IFS_TOTAL_POINTS} Data Points */}
+                  {activePicture.paletteName}
                 </span>
                 <span className="text-slate-600 hidden sm:inline">·</span>
                 <span className="text-slate-400 hidden sm:inline">
@@ -357,7 +358,7 @@ export default function HomePage() {
                     Chaos Game Sampling
                   </h4>
                   <p className="text-slate-400">
-                    A sequence of 10,000 points is generated from an initial seed.
+                    A sequence of {IFS_TOTAL_POINTS} points is generated from an initial seed.
                     The first 100 transient steps are discarded so points adhere
                     strictly to the attractor invariant set.
                   </p>

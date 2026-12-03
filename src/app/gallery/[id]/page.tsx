@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';    
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { usePictureContext } from '@/src/utils/pictureContext';
 import { ScatterPlotly } from '@/src/components/ScatterPlotly';
 import { ScatterPoint } from '@/src/types';
@@ -21,9 +21,8 @@ export default function HeroPage() {
 
   return (
     <div className="flex flex-col items-center justify-center h-[80vh] w-auto py-2">
-        <h1 className="text-3xl font-bold">Hero Page</h1>
         <div className="mt-4 flex flex-col items-center">
-            <p className="text-lg">Displaying image with ID: {selectedPicture?.id}</p>
+            <p className="text-sm">Displaying image with ID: {selectedPicture?.id}</p>
             <p>{selectedPicture?.name}</p>
         </div>
         <div

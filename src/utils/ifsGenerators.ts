@@ -3,18 +3,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { ScatterPoint, IFSPicture, IFSTransformation } from '../types';
+import { ScatterPoint, IFSPicture, IFSTransformation } from '@/src/types';
 
 export const IFS_TOTAL_POINTS = 20000;
 
 // Curated aesthetic color schemes for IFS pictures
 export const COLOR_SCHEMES: Record<string, string[]> = {
-  blue_range: ["#60a5fa", "#3b82f6",    "#2563eb"],
-  pink_rank: [
-    "#e6a6d4",
-    "#eb4799",
-    "#bd175c",
-  ],
+  blue_range: ["#1e40af", "#2563eb", "#3b82f6"],
+  pink_rank: ["#e6a6d4", "#eb4799", "#bd175c"],
   emerald_forest: [
     "#1af2b3",
     "#1abf80",
@@ -37,14 +33,15 @@ export const COLOR_SCHEMES: Record<string, string[]> = {
     "#facc26",
   ],
   cosmic_fire: [
-    "#fa401a",
+    "#ca801a",
     "#faa626",
     "#f2e640",
     "#bf1a4d",
     "#590d66",
   ],
   deep_ocean: [
-    "#1a73f2",
+    // "#1a73f2",
+    "#1ab3c6",
     "#0dbfe6",
     "#4de6d9",
     "#2640a6",
@@ -166,7 +163,6 @@ const PRESET_IFS_CONFIGS: RawIFSConfig[] = [
       { a: -0.30 , b: -0.58, c: -0.12, d: 0.01 , e: 0.40 , f: 0.40 , p: 0.30 },
     ],
   },
-
   {
     name: 'Mild String',
     category: 'Mild String',
@@ -178,7 +174,6 @@ const PRESET_IFS_CONFIGS: RawIFSConfig[] = [
       { a: 0.51, b: 0.43, e: 1.17, c: 0.18, d: 0.77, f: 0.59, p: 0.10 },
     ],
   },
-
   {
     name: 'Tiny Leaf',
     category: 'Crystallography',
@@ -188,17 +183,6 @@ const PRESET_IFS_CONFIGS: RawIFSConfig[] = [
       { a: 0.626, b: 0.290, c: -0.209, d: 0.352, e: 0.457, f: 0.201, p: 0.60 },
       { a: 0.555, b: 0.321, c: 0.211, d: 0.621, e: 0.485, f: 0.039, p: 0.30 },
       { a: 0.58, b: 0.227, c: -0.489, d: -0.417, e: 0.597, f: 0.390, p: 0.10 },
-    ],
-  },
-  {
-    name: 'Strong Leaf',
-    category: 'Strong Leaf',
-    description: 'Hexagonal crystallographic contraction mappings yielding delicate dendrite branches.',
-    preferredPalette: 'deep_ocean',
-    transforms: [
-      { a: 0.612, b: 0.055, c: -0.184, d: -0.606, e: 0.510, f: -0.100, p: 0.60 }, //e:0610
-      { a: 0.191, b: 0.355, c: -0.543, d: 0.607, e: 0.059, f: 0.173, p: 0.30 }, //e:0159
-      { a: 0.013, b: 0.108, c: 0.335, d: 0.306, e: 0.362, f: 0.076, p: 0.10 }, //e:0362
     ],
   },
   {
@@ -212,7 +196,6 @@ const PRESET_IFS_CONFIGS: RawIFSConfig[] = [
       { a: 0.341, b: 0.004, c: -0.584, d: -0.465, e: 0.108, f: -0.625, p: 0.10 },
     ],
   },
-
   {
     name: 'Smart Leaf',
     category: 'Smart Leaf',
@@ -224,7 +207,6 @@ const PRESET_IFS_CONFIGS: RawIFSConfig[] = [
       { a: 0.013, b: 0.108, c: 0.335, d: 0.306, e: 0.362, f: 0.076, p: 0.10 }, //e:0362
     ],
   },
-
   {
     name: 'Sky Leaf',
     category: 'Sky Leaf',
@@ -236,7 +218,6 @@ const PRESET_IFS_CONFIGS: RawIFSConfig[] = [
       { a: 0.520, b: 0.347, c: 0.169, d: 0.512, e: 0.522, f: -0.148, p: 0.20 }, //e:0362
     ],
   },
-
   {
     name: 'Wave Tops',
     category: 'Wave Tops',
@@ -248,7 +229,6 @@ const PRESET_IFS_CONFIGS: RawIFSConfig[] = [
       { a: 0.539, b: 0.343, e: 0.059, c: -0.180, d: 0.466, f: 0.534 , p: 0.20 }, //e:0362
     ],
   },
-
   {
     name: 'Mountain Leaf',
     category: 'Mountain Leaf',
@@ -260,7 +240,6 @@ const PRESET_IFS_CONFIGS: RawIFSConfig[] = [
       { a: 0.343, b: 0.381, e: 0.324, c: 0.525, d: -0.418, f: 0.283 , p: 0.05 },
     ],
   },
-
   {
     name: 'Flower Wave',
     category: 'Flower Wave',
@@ -272,19 +251,17 @@ const PRESET_IFS_CONFIGS: RawIFSConfig[] = [
       { a: 0.318, b: 0.265, e: 0.241, c: 0.604, d: 0.398, f: 0.301, p: 0.04 },
     ],
   },
-
   {
     name: 'Curly Wave',
     category: 'Curly Wave',
     description: 'Hexagonal crystallographic contraction mappings yielding delicate dendrite branches.',
-    preferredPalette: 'deep_ocean',
+    preferredPalette: 'blue_range',
     transforms: [
       { a: 0.250, b: 0.216, e: 0.550, c: 0.468, d: 0.045, f: 0.731 , p: 0.3 }, 
       { a: 0.510, b: 0.557, e: 0.409, c: -0.205, d: 0.979, f: 0.659, p: 0.6 },
       { a: 0.135, b: 0.122, e: 0.138, c: -0.203, d: 0.485, f: 0.910, p: 0.1},
     ],
   },
-
   {
     name: 'Beam in Foggy Sky',
     category: 'Beam in Foggy Sky',
@@ -296,7 +273,6 @@ const PRESET_IFS_CONFIGS: RawIFSConfig[] = [
       { a: 0.342, b: 0.557, e: 0.488, c: 0.792, d: 0.442, f: 0.800, p: 0.1},
     ],
   },
-
   {
     name: 'Strong Waves',
     category: 'Crystallography',
@@ -308,7 +284,6 @@ const PRESET_IFS_CONFIGS: RawIFSConfig[] = [
       {'a': 0.534,  'b': 0.100,  'e': 0.047,  'c': 0.448,  'd': 0.084,  'f': 0.0471,  'p': 0.1}
     ],
   },
-
   {
     name: 'Coconut Shadows',
     category: 'Crystallography',
@@ -344,42 +319,19 @@ export function generateRandomIFSConfig(): RawIFSConfig {
     nounNames[Math.floor(Math.random() * nounNames.length)]
   }`;
 
-  // let totalProb = 0;
-  // const probs: number[] = [];
-
   for (let i = 0; i < numTransforms; i++) {
-    // Contractive scale factor (guarantees convergence to compact attractor)
-    // const scaleX = 0.25 + Math.random() * 0.45;
-    // const scaleY = 0.25 + Math.random() * 0.45;
-    // const angleX = (Math.random() - 0.5) * Math.PI * 1.8;
-    // const angleY = (Math.random() - 0.5) * Math.PI * 1.8;
-
-    // const a = scaleX * Math.cos(angleX);
-    // const b = -scaleY * Math.sin(angleY);
-    // const c = scaleX * Math.sin(angleX);
-    // const d = scaleY * Math.cos(angleY);
-
-    // const e = (Math.random() - 0.5) * 1.8;
-    // const f = (Math.random() - 0.5) * 1.8;
-
-    // Weight by determinant with baseline
-    // const det = Math.abs(a * d - b * c);
-    // const weight = Math.max(0.1, det);
-    // probs.push(weight);
-    // totalProb += weight;* 0.8 - 0.4; // [-0.4, 0.4]
-
     const a = Math.random() * 1.6 - .8;
     const b = Math.random() * 1.6 - .8;  
     const c = Math.random() * 1.2 - .6; 
     const d = Math.random() * 1.2 - .6; 
-    const e = Math.random() * .7; 
-    const f = Math.random() * .7; 
+    const e = Math.random() * .9; 
+    const f = Math.random() * .9; 
 
     transforms.push({ a, b, c, d, e, f, p: 0 });
   }
 
   // Set probabilities for each transform
-  const probs = [.6, .2, .2]  // generateProbArray(numTransforms);
+  const probs = [.6, .2, .2] //generateProbArray(numTransforms);
   for (let i = 0; i < transforms.length; i++) {
     transforms[i].p = probs[i];
   }
@@ -456,7 +408,7 @@ function generateScatterPoints(config?: RawIFSConfig): {
    // 1. Point Generation Phase (10,000 points)const isDeterministic = typeof seed === 'number';
   const rng = Math.random();
 
-  const cfg = config || (rng > 0.9 //0.45
+  const cfg = config || (rng > 0.1 //0.45
     ? generateRandomIFSConfig()
     : PRESET_IFS_CONFIGS[Math.floor(rng * PRESET_IFS_CONFIGS.length)]);
 

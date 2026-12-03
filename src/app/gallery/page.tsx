@@ -44,7 +44,7 @@ export default function Gallery() {
       // Add to array with max length = 10:
       setPictures((prev) => {
         let updated = [...prev];
-        if (updated.length >= 10) {
+        if (updated.length === 10) {
           // Remove the oldest picture (the item at the end of the history array)
           updated.pop();
         }
@@ -87,7 +87,7 @@ export default function Gallery() {
             )}
 
             <button
-              onClick={() => handleGenerateNewPicture()}
+              onClick={handleGenerateNewPicture}
               className="px-4 py-2 text-xs font-medium text-white bg-cyan-600 hover:bg-cyan-500 rounded-lg shadow-sm transition-colors cursor-pointer flex items-center gap-1.5"
             >
               <Sparkles className="w-3.5 h-3.5" />
@@ -105,7 +105,7 @@ export default function Gallery() {
               className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-medium rounded-lg cursor-pointer inline-flex items-center gap-2"
             >
               <Sparkles className="w-4 h-4" />
-              <span>Generate First Picture (10,000 Points)</span>
+              <span>Generate First Picture</span>
             </button>
           </div>
         ) : (
@@ -209,6 +209,7 @@ export default function Gallery() {
                             title={`Transform T${tidx + 1} (p=${(t.p * 100).toFixed(1)}%)`}
                           />
                         ))}
+                        <span className="ml-auto text-[10px] text-cyan-400">{pic.paletteName}</span>
                       </div>
                     </div>
                   </div>

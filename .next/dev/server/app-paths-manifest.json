@@ -1,3 +1,5 @@
 {
+  "/gallery/[id]/page": "app/gallery/[id]/page.js",
+  "/gallery/page": "app/gallery/page.js",
   "/page": "app/page.js"
 }
