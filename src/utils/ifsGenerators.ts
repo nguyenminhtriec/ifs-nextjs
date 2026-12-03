@@ -331,7 +331,7 @@ export function generateRandomIFSConfig(): RawIFSConfig {
   }
 
   // Set probabilities for each transform
-  const probs = [.6, .2, .2] //generateProbArray(numTransforms);
+  const probs = [.3, .4, .3] //generateProbArray(numTransforms);
   for (let i = 0; i < transforms.length; i++) {
     transforms[i].p = probs[i];
   }

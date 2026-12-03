@@ -99,7 +99,7 @@ export default function Gallery() {
         {/* Picture Gallery Grid */}
         {pictures.length === 0 ? (
           <div className="py-24 text-center border border-dashed border-slate-800 rounded-xl bg-[#090d16] space-y-3">
-            <p className="text-sm text-slate-400">No IFS pictures created yet.</p>
+            <img src='/images/ifs8a.png' alt='Coconut hands' className='mx-auto w-64 h-64 rounded-lg opacity-70' />
             <button
               onClick={() => handleGenerateNewPicture()}
               className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-medium rounded-lg cursor-pointer inline-flex items-center gap-2"

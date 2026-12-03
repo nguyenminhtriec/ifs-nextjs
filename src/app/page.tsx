@@ -32,7 +32,6 @@ import {
 
 export default function HomePage() {
   // const initialPic = createIFSPicture();
-  // Array of created pictures with max length = 10
   const [pictures, setPictures] = useState<IFSPicture[]>([]);
   // (() => {
   //   // Initialize with 1 initial deterministic IFS picture (Barnsley Fern) with fixed seed
@@ -267,12 +266,7 @@ export default function HomePage() {
               />
             ) : (
               <div className="flex w-240 h-full bg-[#070a12] items-center justify-center">
-                {/* <p className="justify-end text-xs  font-mono text-cyan-400">Initializing WebGL Engine...</p> */}
-                <button className='bg-teal-600 p-4 text-sm rounded-lg text-white'
-                  onClick = {() => handleGenerateNewPicture()}
-                >
-                  New Picture
-                </button>
+                <img src="/images/tree.png" className='w-80 h-auto rounded-lg border border-gray-600' />
               </div>
             )}
 
