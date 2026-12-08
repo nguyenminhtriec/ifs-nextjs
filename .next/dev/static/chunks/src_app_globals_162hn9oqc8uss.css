@@ -63,7 +63,6 @@
     --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --color-emerald-400: #00d294;
-    --color-teal-600: #009588;
     --color-cyan-300: #53eafd;
     --color-cyan-400: #00d2ef;
     --color-cyan-500: #00b7d7;
@@ -119,7 +118,6 @@
   @supports (color: lab(0% 0 0)) {
     :root, :host {
       --color-emerald-400: lab(75.0771% -60.7313 19.4147);
-      --color-teal-600: lab(55.0223% -41.0774 -3.90277);
       --color-cyan-300: lab(85.3886% -36.7636 -21.5716);
       --color-cyan-400: lab(76.6045% -40.9406 -29.6231);
       --color-cyan-500: lab(67.805% -35.3952 -30.2018);
@@ -560,12 +558,12 @@
     height: calc(var(--spacing) * 14);
   }
 
-  .h-32 {
-    height: calc(var(--spacing) * 32);
-  }
-
   .h-64 {
     height: calc(var(--spacing) * 64);
+  }
+
+  .h-80 {
+    height: calc(var(--spacing) * 80);
   }
 
   .h-\[55vh\] {
@@ -624,10 +622,6 @@
     width: calc(var(--spacing) * 11);
   }
 
-  .w-32 {
-    width: calc(var(--spacing) * 32);
-  }
-
   .w-56 {
     width: calc(var(--spacing) * 56);
   }
@@ -638,10 +632,6 @@
 
   .w-80 {
     width: calc(var(--spacing) * 80);
-  }
-
-  .w-240 {
-    width: calc(var(--spacing) * 240);
   }
 
   .w-auto {
@@ -666,6 +656,10 @@
 
   .max-w-7xl {
     max-width: var(--container-7xl);
+  }
+
+  .max-w-160 {
+    max-width: calc(var(--spacing) * 160);
   }
 
   .flex-1 {
@@ -1137,10 +1131,6 @@
 
   .bg-slate-800 {
     background-color: var(--color-slate-800);
-  }
-
-  .bg-teal-600 {
-    background-color: var(--color-teal-600);
   }
 
   .bg-linear-to-br {

@@ -128,13 +128,14 @@ export default function Gallery() {
                   }`}
                 >
                   {/* Thumbnail Display with Hover Overlay */}
-                  <div className="relative aspect-square w-full bg-[#060911] overflow-hidden group">
+                  <div className="relative aspect-square w-full bg-[#060911] overflow-hidden  ">
                     {pic.thumbnailUrl ? (
                       <img
                         src={pic.thumbnailUrl}
                         alt={pic.name}
                         referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 cursor-pointer"
+                        onClick={() => onSelectPicture(pic)}
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-slate-600 text-xs font-mono">
@@ -146,23 +147,10 @@ export default function Gallery() {
                     <div className="absolute top-2 left-2 px-2 py-0.5 bg-black/75 backdrop-blur-md rounded text-[10px] font-mono text-slate-300 border border-white/10">
                       Slot #{index + 1}
                     </div>
-
-                    {isActive && (
-                      <div className="absolute top-2 right-2 px-2 py-0.5 bg-cyan-500/90 text-white rounded text-[10px] font-medium font-mono">
+                    {isActive  && <div className="absolute top-2 right-2 px-2 py-0.5 bg-cyan-500/90 text-white rounded text-[10px] font-medium font-mono">
                         Active
-                      </div>
-                    )}
-
-                    {/* Quick Action Overlay */}
-                    <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 p-3">
-                      <button
-                        onClick={() => onSelectPicture(pic)}
-                        className="px-3 py-1.5 bg-cyan-600 hover:bg-cyan-500 text-white rounded-lg text-xs font-medium shadow-md transition-colors flex items-center gap-1.5 cursor-pointer"
-                      >
-                        <Eye className="w-3.5 h-3.5" />
-                        <span>Inspect Plot</span>
-                      </button>
                     </div>
+                    }
                   </div>
 
                   {/* Picture Details */}

@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { PictureProvider } from '../utils/pictureContext';
 
 export const metadata: Metadata = {
-  title: 'SpectraGL - 10,000-Point WebGL Scatter Plot',
+  title: 'IFS Pictures',
   description:
     'High-performance interactive 10,000-point WebGL scatter plot using D3.js and GPU rendering for IFS image pointillism and data visualization.',
   openGraph: {

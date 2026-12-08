@@ -162,7 +162,7 @@ export default function HomePage() {
         {/* Zone 1: Single Text Element Wordmark */}
         <div className="flex items-center gap-3 shrink-0">
           <span className="font-bold tracking-tight text-base text-white whitespace-nowrap">
-            SPECTRA<span className="text-cyan-400">·IFS</span>
+            SPECTRA<span className="text-cyan-400">·IFS</span>  
           </span>
           <span className="text-slate-700 hidden sm:inline">|</span>
           <span className="text-xs text-slate-400 font-mono hidden sm:inline whitespace-nowrap">
@@ -246,7 +246,8 @@ export default function HomePage() {
           </aside>
 
           {/* Center WebGL Scatter Plot Viewport */}
-          <section className="flex flex-col h-[55vh] lg:h-[calc(100vh-3.5rem)] relative overflow-hidden">
+          <section className="flex flex-col w-full max-w-160 h-[55vh] lg:h-[calc(100vh-3.5rem)] relative overflow-hidden">
+            <div className='h-full w-auto bg-[#070a12] flex items-center justify-center'>
             {activePicture ? (
               <WebGLScatterPlot
                 currentPoints={currentPoints}
@@ -265,11 +266,9 @@ export default function HomePage() {
                 }}
               />
             ) : (
-              <div className="flex w-240 h-full bg-[#070a12] items-center justify-center">
-                <img src="/images/tree.png" className='w-80 h-auto rounded-lg border border-gray-600' />
-              </div>
+                <img src="/images/tree.png" className='w-80 h-80 rounded-lg border border-gray-600' />
             )}
-
+            </div>
             {/* Bottom Telemetry Bar */}
             {activePicture && <footer className="h-8 bg-[#090d16] border-t border-slate-800 px-4 flex items-center justify-between text-[11px] font-mono text-slate-400 shrink-0 select-none">
               <div className="flex items-center gap-3">
