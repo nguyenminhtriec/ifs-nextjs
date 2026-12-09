@@ -168,7 +168,7 @@ export default function Gallery() {
                       {/* <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">
                         {pic.description}
                       </p> */}
-                      <div className="text-[9px] text-slate-400">
+                      <div className="text-[8px] text-slate-400">
                         {pic.transformations.map((t, idx) => (
                           <ul key={idx}>
                             <li>{`${(t.a).toFixed(2)}  ${(t.b).toFixed(2)}  ${(t.c).toFixed(2)}  ${(t.d).toFixed(2)}  ${(t.e).toFixed(2)}  ${(t.f).toFixed(2)} | ${t.p.toFixed(2)} `}</li>
