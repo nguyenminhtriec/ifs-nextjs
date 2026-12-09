@@ -20,9 +20,9 @@ export default function HeroPage() {
     deeppink: "#FF1493", pink: "#ffc0cb", sky: "#38bdf8", teal: "#00aa88"};
 
   return (
-    <div className="flex flex-col items-center justify-center h-[80vh] w-auto py-2">
+    <div className="flex flex-col text-sm items-center justify-center h-auto w-full py-2">
         <div className="mt-4 flex flex-col items-center">
-            <p className="text-sm">Displaying image with ID: {selectedPicture?.id}</p>
+            <p>Picture ID: {selectedPicture?.id}</p>
             <p>{selectedPicture?.name}</p>
         </div>
         <div

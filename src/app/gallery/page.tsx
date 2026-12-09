@@ -109,7 +109,7 @@ export default function Gallery() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
             {pictures.map((pic, index) => {
               const isActive = pic.id === selectedPicture?.id;
               const dateObj = new Date(pic.createdAt);
@@ -121,7 +121,7 @@ export default function Gallery() {
               return (
                 <div
                   key={pic.id}
-                  className={`flex flex-col bg-[#0d1322] border rounded-xl overflow-hidden transition-all duration-200 ${
+                  className={`flex flex-col  bg-[#0d1322] border rounded-xl overflow-hidden transition-all duration-200 ${
                     isActive
                       ? 'border-cyan-500/80 shadow-lg shadow-cyan-950/40'
                       : 'border-slate-800 hover:border-slate-700'
